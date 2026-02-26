@@ -81,7 +81,13 @@ document.getElementById("setAlarm").onclick = () => {
       clearInterval(alarmInterval);
       playAlarmSound();
       sendNotification("Alarm ⏰", "Your alarm is ringing!");
-      status.innerText = "Alarm triggered!";
+
+      document.getElementById("alarmStatus").innerText = "Alarm Ringing...";
+      
+      setTimeout(() => {
+        stopAlarmSound();
+        resetAlarm();
+      })
     }
   }, 1000);
 };
@@ -120,6 +126,29 @@ document.getElementById("startTimer").onclick = () => {
       sendNotification("Timer Finished ⏳", "Your timer has completed");
     }
 
-    totalSeconds--;
-  }, 1000);
-};
+    setTimeout(() => {
+        stopAlarmSound();
+        resetTimer();
+    },1000);
+});
+}
+
+
+function resetAlarm() {
+  document.getElementById("alarmTime").value = "";
+  document.getElementById("alarmStatus").innerText = "";
+  clearInterval(alarmInterval);
+}
+
+function resetTimer() {
+  document.getElementById("timeHours").value = "";
+  document.getElementById("timeMinutes").value = "";
+  document.getElementById("timeSeconds").value = "";
+  document.getElementById("timerStatus").innerText = "00:00:00";
+  clearInterval(timerInterval);
+}
+
+function stopAlarmSound() {
+  alarmSound.pause();
+  alarmSound.currentTime = 0;
+}
