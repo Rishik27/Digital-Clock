@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>DIGITAL CLOCK</h1>
+
+  <!-- Alarm & Timer -->
+  <div class="time-tools">
+    <h2>Alarm & Timer ⏰</h2>
+
+    <div class="tool-box">
+
+      <!-- Alarm -->
+      <div class="alarm">
+        <h3>Set Alarm</h3>
+        <input type="time" id="alarmTime">
+        <button id="setAlarm">Set Alarm</button>
+        <p id="alarmStatus"></p>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer">
+        <h3>Set Timer</h3>
+        <input type="number" id="timeHours" placeholder="Hours">
+        <input type="number" id="timeMinutes" placeholder="Minutes">
+        <input type="number" id="timeSeconds" placeholder="Seconds">
+        <button id="startTimer">Start</button>
+        <p id="timerStatus">00:00:00</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Clock -->
+  <div class="clock-wrapper">
+    <div class="clock-container">
+      <div id="time" class="time">00:00:00</div>
+      <div id="date" class="date"></div>
+    </div>
+  </div>
+
+  <!-- Alarm sound -->
+  <audio id="alarmSound" src="audio.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
